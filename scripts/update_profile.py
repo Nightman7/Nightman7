@@ -11,9 +11,6 @@ from urllib.request import Request, urlopen
 USERNAME = "Nightman7"
 PROFILE_REPO = f"{USERNAME}/{USERNAME}"
 HIDDEN_REPOSITORIES = {f"{USERNAME}/self-directed-quant-finance"}
-README_PATH = "README.md"
-README_SYNC_START = "<!-- PROFILE-SYNC:START -->"
-README_SYNC_END = "<!-- PROFILE-SYNC:END -->"
 TELEMETRY_PATH = "assets/telemetry.svg"
 API_URL = "https://api.github.com"
 LANGUAGE_LIMIT = 5
@@ -78,7 +75,7 @@ def escape(value):
     return html.escape(str(value), quote=True)
 
 
-def render_telemetry(public_repo_count, total_commits, active_since, languages, sync_time):
+def render_telemetry(public_repo_count, total_commits, active_since, languages, sync_date):
     top_languages = sorted(languages.items(), key=lambda item: item[1], reverse=True)[
         :LANGUAGE_LIMIT
     ]
@@ -92,75 +89,55 @@ def render_telemetry(public_repo_count, total_commits, active_since, languages, 
             filled_segments = round(percentage / 100 * BAR_SEGMENTS)
             y = 210 + index * 27
             rows.append(
-                f'  <text x="34" y="{y + 6}" fill="#f0eee9" font-family="JetBrains Mono, Consolas, monospace" font-size="12">{escape(language)}</text>'
+                f'  <text x="34" y="{y + 6}" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">{escape(language)}</text>'
             )
             for segment in range(BAR_SEGMENTS):
-                color = "#ff2a3c" if segment < filled_segments else "#29292f"
+                color = "#c9d1d9" if segment < filled_segments else "#21262d"
                 x = 245 + segment * 20
                 rows.append(
                     f'  <rect x="{x}" y="{y - 5}" width="15" height="8" fill="{color}"/>'
                 )
             rows.append(
-                f'  <text x="755" y="{y + 6}" fill="#6e6e78" font-family="JetBrains Mono, Consolas, monospace" font-size="12">{percentage:4.1f}%</text>'
+                f'  <text x="786" y="{y + 6}" text-anchor="end" fill="#6e7681" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">{percentage:4.1f}%</text>'
             )
     else:
         rows.append(
-            '  <text x="34" y="216" fill="#6e6e78" font-family="JetBrains Mono, Consolas, monospace" font-size="12">NO_LANGUAGE_DATA</text>'
+            '  <text x="34" y="216" fill="#6e7681" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">NO_LANGUAGE_DATA</text>'
         )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 {height}" role="img" aria-labelledby="title desc">
-  <title id="title">Nightman7 live GitHub telemetry</title>
-  <desc id="desc">Public repositories, total commits, active since date, language breakdown, and last sync timestamp.</desc>
+  <title id="title">NIGHTMAN7 monochrome telemetry</title>
+  <desc id="desc">Public repository count, commit count, system uptime date, language distribution, and last sync date.</desc>
   <defs>
     <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
-      <path d="M12 0H0V12" fill="none" stroke="#f0eee9" stroke-opacity=".025" stroke-width=".5"/>
+      <path d="M12 0H0V12" fill="none" stroke="#21262d" stroke-opacity=".45" stroke-width=".5"/>
     </pattern>
   </defs>
-  <rect x="1" y="1" width="818" height="{height - 2}" rx="2" fill="#070709" stroke="#303037"/>
+  <rect x="1" y="1" width="818" height="{height - 2}" rx="3" fill="#0d1117" stroke="#2b313a"/>
   <rect x="2" y="2" width="816" height="{height - 4}" fill="url(#grid)"/>
-  <path d="M18 30V18H30 M790 18H802V30" fill="none" stroke="#ff2a3c" stroke-width="1"/>
-  <text x="34" y="34" fill="#ff2a3c" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="2">TELEMETRY // PUBLIC FEED</text>
-  <text x="786" y="34" text-anchor="end" fill="#6e6e78" font-family="JetBrains Mono, Consolas, monospace" font-size="10">LIVE / UTC</text>
-  <path d="M24 49H796" stroke="#303037"/>
-  <rect x="24" y="63" width="244" height="74" fill="#141418" stroke="#303037"/>
-  <rect x="288" y="63" width="244" height="74" fill="#141418" stroke="#303037"/>
-  <rect x="552" y="63" width="244" height="74" fill="#141418" stroke="#303037"/>
-  <text x="38" y="85" fill="#6e6e78" font-family="JetBrains Mono, Consolas, monospace" font-size="10" letter-spacing="1">PUBLIC_REPOS</text>
-  <text x="38" y="120" fill="#f0eee9" font-family="JetBrains Mono, Consolas, monospace" font-size="28" font-weight="700">{public_repo_count}</text>
-  <text x="302" y="85" fill="#6e6e78" font-family="JetBrains Mono, Consolas, monospace" font-size="10" letter-spacing="1">TOTAL_COMMITS</text>
-  <text x="302" y="120" fill="#ff2a3c" font-family="JetBrains Mono, Consolas, monospace" font-size="28" font-weight="700">{total_commits:,}</text>
-  <text x="566" y="85" fill="#6e6e78" font-family="JetBrains Mono, Consolas, monospace" font-size="10" letter-spacing="1">ACTIVE_SINCE</text>
-  <text x="566" y="120" fill="#f0eee9" font-family="JetBrains Mono, Consolas, monospace" font-size="20" font-weight="700">{escape(active_since)}</text>
-  <text x="34" y="178" fill="#ff2a3c" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1">LANG_BREAKDOWN</text>
+  <path d="M18 30V18H30 M790 18H802V30" fill="none" stroke="#6e7681" stroke-width="1"/>
+  <text x="34" y="34" fill="#b1bac4" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1">TELEMETRY // PUBLIC_REPOS // 0x01</text>
+  <path d="M24 49H796" stroke="#2b313a"/>
+  <rect x="24" y="63" width="244" height="74" rx="3" fill="#12161c" stroke="#2b313a"/>
+  <rect x="288" y="63" width="244" height="74" rx="3" fill="#12161c" stroke="#2b313a"/>
+  <rect x="552" y="63" width="244" height="74" rx="3" fill="#12161c" stroke="#2b313a"/>
+  <text x="38" y="85" fill="#6e7681" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" letter-spacing="1">REPOS //</text>
+  <text x="38" y="120" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="28" font-weight="700">{public_repo_count:02d}</text>
+  <text x="302" y="85" fill="#6e7681" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" letter-spacing="1">COMMITS //</text>
+  <text x="302" y="120" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="28" font-weight="700">{total_commits:,}</text>
+  <text x="566" y="85" fill="#6e7681" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" letter-spacing="1">SYS_UPTIME //</text>
+  <text x="566" y="120" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="20" font-weight="700">{escape(active_since)}</text>
+  <text x="34" y="178" fill="#b1bac4" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1">LANGUAGE DISTRIBUTION // CORE</text>
 {chr(10).join(rows)}
-  <path d="M24 {height - 39}H796" stroke="#303037"/>
-  <text x="34" y="{height - 18}" fill="#6e6e78" font-family="JetBrains Mono, Consolas, monospace" font-size="10">// LAST_SYNC: {escape(sync_time)}</text>
-  <text x="786" y="{height - 18}" text-anchor="end" fill="#ff2a3c" font-family="JetBrains Mono, Consolas, monospace" font-size="10">GITHUB_ACTIONS</text>
+  <path d="M24 {height - 39}H796" stroke="#2b313a"/>
+  <text x="34" y="{height - 18}" fill="#6e7681" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10">// last_sync: {escape(sync_date)}</text>
 </svg>
 """
 
 
-def update_readme_sync(sync_time):
-    with open(README_PATH, encoding="utf-8") as readme_file:
-        readme = readme_file.read()
-    if readme.count(README_SYNC_START) != 1 or readme.count(README_SYNC_END) != 1:
-        raise ValueError("README must contain exactly one pair of sync markers.")
-
-    start = readme.index(README_SYNC_START) + len(README_SYNC_START)
-    end = readme.index(README_SYNC_END)
-    if start > end:
-        raise ValueError("README sync markers are out of order.")
-
-    sync_line = f"\n<sub><code>// last_sync: {sync_time} via github-actions</code></sub>\n"
-    updated = readme[:start] + sync_line + readme[end:]
-    if updated != readme:
-        with open(README_PATH, "w", encoding="utf-8") as readme_file:
-            readme_file.write(updated)
-
-
 def main():
     now = datetime.now(timezone.utc)
-    sync_time = now.strftime("%Y-%m-%d %H:%M UTC")
+    sync_date = now.strftime("%Y-%m-%d UTC")
     public_repositories = [
         repo for repo in get_repositories() if not repo["private"]
     ]
@@ -186,10 +163,9 @@ def main():
                 total_commits=total_commits,
                 active_since=active_since,
                 languages=languages,
-                sync_time=sync_time,
+                sync_date=sync_date,
             )
         )
-    update_readme_sync(sync_time)
 
 
 if __name__ == "__main__":
