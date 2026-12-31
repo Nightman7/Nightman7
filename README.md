@@ -1,29 +1,22 @@
-Hi there 👋
+<p align="center">
+  <img src="assets/banner.svg" width="100%" alt="NIGHTMAN7 — system online">
+</p>
 
-I'm Pratyus.
-Doing some fun stuff here, trying out new things and learning this new era
+Independent builder across Android, market-data systems, and Bitcoin-native products.<br>
+Based in Kalyan, India. Building in public.
 
-<!-- PROFILE-DASHBOARD:START -->
-## `Nightman7` — live profile
+<p align="center">
+  <img src="assets/telemetry.svg" width="100%" alt="Live GitHub telemetry dashboard">
+</p>
 
-```text
-$ github --stats
-Public repositories: 5    Stars: 1    Followers: 0
+## // selected systems
 
-$ github --languages
-Kotlin            96.8%  ##########
-TypeScript         2.7%
-Python             0.3%
-CSS                0.1%
-JavaScript         0.1%
-```
+| SYSTEM | STACK | DESCRIPTION |
+|:--|:--|:--|
+| `[SYS]` [**livin**](https://github.com/Nightman7/livin) | Kotlin · Jetpack Compose · Material 3 | Offline-first Android productivity and digital wellbeing. |
+| `[FIN]` [**nse-fetcher**](https://github.com/Nightman7/nse-fetcher) | Python · Polars · DuckDB · PyArrow | High-speed market-data ingestion and feature store for NSE Bhavcopy records. |
+| `[WEB3]` [**Fluent**](https://github.com/Nightman7/Fluent) | Stacks · sBTC | Bitcoin-native media MVP with on-chain proof of payment. |
 
-### Recently updated projects
-
-- [livin](https://github.com/Nightman7/livin) — Offline\-first Android personal productivity & digital wellbeing app built with Kotlin, Jetpack Compose, and Material 3 Expressive (updated 2026-12-30)
-- [nse-fetcher](https://github.com/Nightman7/nse-fetcher) (updated 2026-12-18)
-- [Fluent](https://github.com/Nightman7/Fluent) — A Bitcoin\-native media MVP on Stacks\. Readers access premium content via sBTC; creators receive transparent, on\-chain proof of payment\. Zero intermediaries\. (updated 2026-03-20)
-
-_Updated daily by GitHub Actions. Stats exclude private repositories._
-<!-- PROFILE-DASHBOARD:END -->
-
+<!-- PROFILE-SYNC:START -->
+<sub><code>// last_sync: 2026-12-31 09:03 UTC via github-actions</code></sub>
+<!-- PROFILE-SYNC:END -->
