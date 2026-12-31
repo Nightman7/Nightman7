@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Generate the live SVG telemetry card and README sync timestamp."""
+"""Generate the live telemetry and system information SVG cards."""
 
 import html
 import json
 import os
+import time
 from datetime import datetime, timezone
 from urllib.request import Request, urlopen
 
@@ -12,12 +13,13 @@ USERNAME = "Nightman7"
 PROFILE_REPO = f"{USERNAME}/{USERNAME}"
 HIDDEN_REPOSITORIES = {f"{USERNAME}/self-directed-quant-finance"}
 TELEMETRY_PATH = "assets/telemetry.svg"
+SYSINFO_PATH = "assets/sysinfo.svg"
 API_URL = "https://api.github.com"
 LANGUAGE_LIMIT = 5
 BAR_SEGMENTS = 24
 
 
-def api_get(path):
+def api_get(path, processing_retries=0):
     headers = {
         "Accept": "application/vnd.github+json",
         "User-Agent": f"{USERNAME}-profile-dashboard",
@@ -28,8 +30,16 @@ def api_get(path):
         headers["Authorization"] = f"Bearer {token}"
 
     request = Request(f"{API_URL}{path}", headers=headers)
-    with urlopen(request, timeout=30) as response:
-        return json.load(response)
+    for attempt in range(processing_retries + 1):
+        with urlopen(request, timeout=30) as response:
+            if response.status == 202:
+                if attempt < processing_retries:
+                    time.sleep(attempt + 1)
+                    continue
+                raise RuntimeError(f"GitHub is still calculating statistics for {path}.")
+            if response.status == 204:
+                return []
+            return json.load(response)
 
 
 def get_repositories():
@@ -69,6 +79,22 @@ def get_total_commits(repositories):
                     total += contributor["contributions"]
             page += 1
     return total
+
+
+def get_line_change_totals(repositories):
+    additions = 0
+    deletions = 0
+    for repo in repositories:
+        contributors = api_get(
+            f"/repos/{repo['full_name']}/stats/contributors",
+            processing_retries=3,
+        )
+        for contributor in contributors:
+            author = contributor.get("author")
+            if author and author.get("login", "").casefold() == USERNAME.casefold():
+                additions += sum(week["a"] for week in contributor["weeks"])
+                deletions += sum(week["d"] for week in contributor["weeks"])
+    return additions, deletions
 
 
 def escape(value):
@@ -135,6 +161,73 @@ def render_telemetry(public_repo_count, total_commits, active_since, languages, 
 """
 
 
+def render_sysinfo(repo_count, commit_count, line_count, additions, deletions):
+    rows = [
+        ("nightman7@core_sys ", "-----------------------------------", "", "header"),
+        (". OS: ", "............................ ", "Windows 11, Android", "entry"),
+        (". IDE: ", "....................................... ", "VS Code", "entry"),
+        (
+            ". Stack.Core: ",
+            "............ ",
+            "Kotlin, Python, TypeScript",
+            "entry",
+        ),
+        (
+            ". Stack.Data: ",
+            "................ ",
+            "Polars, DuckDB, PyArrow",
+            "entry",
+        ),
+        (
+            ". Stack.Mobile: ",
+            ".... ",
+            "Jetpack Compose, React Native",
+            "entry",
+        ),
+        (
+            ". Focus: ",
+            "... ",
+            "Android Systems, Market Data, Local AI",
+            "entry",
+        ),
+        ("- GitHub Stats ", "---------------------------------------", "", "header"),
+        (
+            ". Repos: ",
+            ".......................................... ",
+            f"{repo_count:02d}",
+            "entry",
+        ),
+        (
+            ". Commits: ",
+            "........................................ ",
+            f"{commit_count:02d}",
+            "entry",
+        ),
+        (
+            ". Lines of Code: ",
+            "........ ",
+            f"{line_count:,} ( {additions:,}++ / {deletions:,}-- )",
+            "entry",
+        ),
+    ]
+
+    text_rows = []
+    for index, (key, leader, value, row_type) in enumerate(rows):
+        y = 37 + index * 22
+        key_color = "#e6edf3" if row_type == "header" else "#b1bac4"
+        text_rows.append(
+            f'  <text x="24" y="{y}" xml:space="preserve" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13"><tspan fill="{key_color}">{escape(key)}</tspan><tspan fill="#30363d">{escape(leader)}</tspan><tspan fill="#e6edf3">{escape(value)}</tspan></text>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 284" role="img" aria-labelledby="title desc">
+  <title id="title">NIGHTMAN7 core system information</title>
+  <desc id="desc">Monochrome system profile with automatically refreshed repository, commit, and line-change metrics.</desc>
+  <rect x="1" y="1" width="898" height="282" rx="2" fill="#0d1117" stroke="#2b313a"/>
+{chr(10).join(text_rows)}
+</svg>
+"""
+
+
 def main():
     now = datetime.now(timezone.utc)
     sync_date = now.strftime("%Y-%m-%d UTC")
@@ -154,6 +247,9 @@ def main():
     )
     languages = get_language_totals(portfolio_repositories)
     total_commits = get_total_commits(portfolio_repositories)
+    additions, deletions = get_line_change_totals(portfolio_repositories)
+    net_lines = max(0, additions - deletions)
+    public_non_fork_count = sum(not repo["fork"] for repo in public_repositories)
 
     os.makedirs(os.path.dirname(TELEMETRY_PATH), exist_ok=True)
     with open(TELEMETRY_PATH, "w", encoding="utf-8") as svg_file:
@@ -164,6 +260,16 @@ def main():
                 active_since=active_since,
                 languages=languages,
                 sync_date=sync_date,
+            )
+        )
+    with open(SYSINFO_PATH, "w", encoding="utf-8") as svg_file:
+        svg_file.write(
+            render_sysinfo(
+                repo_count=public_non_fork_count,
+                commit_count=total_commits,
+                line_count=net_lines,
+                additions=additions,
+                deletions=deletions,
             )
         )
 

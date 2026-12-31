@@ -8,6 +8,10 @@
   <img src="assets/telemetry.svg" width="100%" alt="Monochrome public repository telemetry">
 </p>
 
+<p align="center">
+  <img src="assets/sysinfo.svg" width="100%" alt="Monochrome core system information">
+</p>
+
 ## // selected systems
 
 | SYSTEM | STACK | DESCRIPTION |
