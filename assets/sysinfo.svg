@@ -26,7 +26,7 @@
   <text x="24" y="191" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">- GitHub Stats</text>
   <line x1="94.4" y1="209" x2="772.4" y2="209" stroke="#30363d" stroke-dasharray="2 5"/>
   <text x="24" y="213" text-anchor="start" fill="#b1bac4" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">. Repos:</text>
-  <text x="796" y="213" text-anchor="end" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">05</text>
+  <text x="796" y="213" text-anchor="end" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">03</text>
   <line x1="110.0" y1="231" x2="772.4" y2="231" stroke="#30363d" stroke-dasharray="2 5"/>
   <text x="24" y="235" text-anchor="start" fill="#b1bac4" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">. Commits:</text>
   <text x="796" y="235" text-anchor="end" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">10</text>

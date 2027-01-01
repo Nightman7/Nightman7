@@ -241,13 +241,13 @@ def main():
     total_commits = get_total_commits(portfolio_repositories)
     additions, deletions = get_line_change_totals(portfolio_repositories)
     net_lines = max(0, additions - deletions)
-    public_non_fork_count = sum(not repo["fork"] for repo in public_repositories)
+    public_non_fork_count = len(portfolio_repositories)
 
     os.makedirs(os.path.dirname(TELEMETRY_PATH), exist_ok=True)
     with open(TELEMETRY_PATH, "w", encoding="utf-8") as svg_file:
         svg_file.write(
             render_telemetry(
-                public_repo_count=len(public_repositories),
+                public_repo_count=public_non_fork_count,
                 total_commits=total_commits,
                 active_since=active_since,
                 languages=languages,

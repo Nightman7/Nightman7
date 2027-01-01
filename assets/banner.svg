@@ -13,24 +13,5 @@
   <text x="42" y="43" fill="#6e7681" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" letter-spacing="2">SYSTEM / CORE_SYS / 0x07</text>
   <text x="42" y="94" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="29" font-weight="700" letter-spacing=".7">NIGHTMAN7 // CORE_SYS // 0x07</text>
   <path d="M42 111H958" stroke="#2b313a" stroke-width="1"/>
-  <g transform="translate(123 3)">
-    <g fill="#6e7681">
-      <rect x="711" y="75" width="4" height="12"/>
-      <rect x="721" y="68" width="4" height="26"/>
-      <rect x="731" y="58" width="4" height="46"/>
-      <rect x="741" y="72" width="4" height="18"/>
-      <rect x="751" y="62" width="4" height="38"/>
-      <rect x="761" y="52" width="4" height="58"/>
-      <rect x="771" y="69" width="4" height="24"/>
-      <rect x="781" y="76" width="4" height="10"/>
-    </g>
-    <g fill="#b1bac4">
-      <rect x="791" y="65" width="4" height="34"/>
-      <rect x="801" y="56" width="4" height="52"/>
-      <rect x="811" y="72" width="4" height="20"/>
-      <rect x="821" y="63" width="4" height="38"/>
-      <rect x="831" y="75" width="4" height="14"/>
-    </g>
-  </g>
   <text x="958" y="143" text-anchor="end" fill="#6e7681" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" letter-spacing=".6">STATUS: OPERATIONAL // NULL_ROUTE</text>
 </svg>
