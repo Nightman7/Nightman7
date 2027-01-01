@@ -163,66 +163,58 @@ def render_telemetry(public_repo_count, total_commits, active_since, languages, 
 
 def render_sysinfo(repo_count, commit_count, line_count, additions, deletions):
     rows = [
-        ("nightman7@core_sys ", "-----------------------------------", "", "header"),
-        (". OS: ", "............................ ", "Windows 11, Android", "entry"),
-        (". IDE: ", "....................................... ", "VS Code", "entry"),
+        ("nightman7@core_sys", None, "header"),
+        (". OS:", "Windows 11, Android", "entry"),
+        (". IDE:", "VS Code", "entry"),
+        (". Stack.Core:", "Kotlin, Python, TypeScript", "entry"),
+        (". Stack.Data:", "Polars, DuckDB, PyArrow", "entry"),
+        (". Stack.Mobile:", "Jetpack Compose, React Native", "entry"),
+        (". Focus:", "Android Systems, Market Data, Local AI", "entry"),
+        ("- GitHub Stats", None, "header"),
+        (". Repos:", f"{repo_count:02d}", "entry"),
+        (". Commits:", f"{commit_count:02d}", "entry"),
         (
-            ". Stack.Core: ",
-            "............ ",
-            "Kotlin, Python, TypeScript",
-            "entry",
-        ),
-        (
-            ". Stack.Data: ",
-            "................ ",
-            "Polars, DuckDB, PyArrow",
-            "entry",
-        ),
-        (
-            ". Stack.Mobile: ",
-            ".... ",
-            "Jetpack Compose, React Native",
-            "entry",
-        ),
-        (
-            ". Focus: ",
-            "... ",
-            "Android Systems, Market Data, Local AI",
-            "entry",
-        ),
-        ("- GitHub Stats ", "---------------------------------------", "", "header"),
-        (
-            ". Repos: ",
-            ".......................................... ",
-            f"{repo_count:02d}",
-            "entry",
-        ),
-        (
-            ". Commits: ",
-            "........................................ ",
-            f"{commit_count:02d}",
-            "entry",
-        ),
-        (
-            ". Lines of Code: ",
-            "........ ",
+            ". Lines of Code:",
             f"{line_count:,} ( {additions:,}++ / {deletions:,}-- )",
             "entry",
         ),
     ]
 
+    left_pad = 24
+    right_pad = 24
+    viewbox_width = 820
+    right_x = viewbox_width - right_pad
+    font_size = 13
+    char_width = font_size * 0.6
     text_rows = []
-    for index, (key, leader, value, row_type) in enumerate(rows):
+    for index, (key, value, row_type) in enumerate(rows):
         y = 37 + index * 22
-        key_color = "#e6edf3" if row_type == "header" else "#b1bac4"
-        text_rows.append(
-            f'  <text x="24" y="{y}" xml:space="preserve" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13"><tspan fill="{key_color}">{escape(key)}</tspan><tspan fill="#30363d">{escape(leader)}</tspan><tspan fill="#e6edf3">{escape(value)}</tspan></text>'
+        key_width = len(key) * char_width
+        if row_type == "header":
+            line_start = left_pad + key_width + 12
+            text_rows.append(
+                f'  <line x1="{line_start:.1f}" y1="{y - 4}" x2="{right_x}" y2="{y - 4}" stroke="#30363d"/>'
+            )
+            text_rows.append(
+                f'  <text x="{left_pad}" y="{y}" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="{font_size}">{escape(key)}</text>'
+            )
+            continue
+
+        value_width = len(value) * char_width
+        leader_start = left_pad + key_width + 8
+        leader_end = right_x - value_width - 8
+        text_rows.extend(
+            [
+                f'  <line x1="{leader_start:.1f}" y1="{y - 4}" x2="{leader_end:.1f}" y2="{y - 4}" stroke="#30363d" stroke-dasharray="2 5"/>',
+                f'  <text x="{left_pad}" y="{y}" text-anchor="start" fill="#b1bac4" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="{font_size}">{escape(key)}</text>',
+                f'  <text x="{right_x}" y="{y}" text-anchor="end" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="{font_size}">{escape(value)}</text>',
+            ]
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 284" role="img" aria-labelledby="title desc">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {viewbox_width} 284" role="img" aria-labelledby="title desc">
   <title id="title">NIGHTMAN7 core system information</title>
   <desc id="desc">Monochrome system profile with automatically refreshed repository, commit, and line-change metrics.</desc>
-  <rect x="1" y="1" width="898" height="282" rx="2" fill="#0d1117" stroke="#2b313a"/>
+  <rect x="1" y="1" width="{viewbox_width - 2}" height="282" rx="3" fill="#0d1117" stroke="#2b313a"/>
 {chr(10).join(text_rows)}
 </svg>
 """
