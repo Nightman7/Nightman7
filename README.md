@@ -2,20 +2,16 @@
   <img src="assets/banner.svg" width="100%" alt="NIGHTMAN7 core system banner">
 </p>
 
-[SYS] Building apps, data tools, and small experiments. Mostly learning by shipping
-
-<p align="center">
-  <img src="assets/telemetry.svg" width="100%" alt="Monochrome public repository telemetry">
-</p>
+Building apps, data tools, and small experiments. Learning by shipping.
 
 <p align="center">
   <img src="assets/sysinfo.svg" width="100%" alt="Monochrome core system information">
 </p>
 
-## // selected systems
+## // projects
 
 | SYSTEM | STACK | DESCRIPTION |
 |:--|:--|:--|
-| `[0x01]` **livin** | Kotlin · Jetpack Compose · Material 3 | Offline-first Android personal productivity & wellbeing framework. |
-| `[0x02]` **nse-fetcher** | Python · Polars · DuckDB · PyArrow | High-throughput market-data ingestion & feature store pipeline. |
-| `[0x03]` **Fluent** | Stacks · sBTC | Bitcoin-native media MVP with on-chain proof of payment. |
+| `livin` | Kotlin · Jetpack Compose | Offline-first Android productivity & digital wellbeing app. |
+| `nse-fetcher` | Python | CLI to download, verify, and summarize daily NSE market reports (bhavcopies). |
+| `Fluent` | Stacks · sBTC | Bitcoin-native media MVP with on-chain proof of payment. |

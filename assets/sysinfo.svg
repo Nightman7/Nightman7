@@ -1,36 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 284" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 218" role="img" aria-labelledby="title desc">
   <title id="title">NIGHTMAN7 core system information</title>
-  <desc id="desc">Monochrome system profile with automatically refreshed repository, commit, and line-change metrics.</desc>
-  <rect x="1" y="1" width="818" height="282" rx="3" fill="#0d1117" stroke="#2b313a"/>
-  <line x1="176.4" y1="33" x2="796" y2="33" stroke="#30363d"/>
-  <text x="24" y="37" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">nightman7@core_sys</text>
-  <line x1="71.0" y1="55" x2="639.8" y2="55" stroke="#30363d" stroke-dasharray="2 5"/>
-  <text x="24" y="59" text-anchor="start" fill="#b1bac4" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">. OS:</text>
-  <text x="796" y="59" text-anchor="end" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">Windows 11, Android</text>
-  <line x1="78.8" y1="77" x2="733.4" y2="77" stroke="#30363d" stroke-dasharray="2 5"/>
-  <text x="24" y="81" text-anchor="start" fill="#b1bac4" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">. IDE:</text>
-  <text x="796" y="81" text-anchor="end" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">VS Code</text>
-  <line x1="133.4" y1="99" x2="585.2" y2="99" stroke="#30363d" stroke-dasharray="2 5"/>
-  <text x="24" y="103" text-anchor="start" fill="#b1bac4" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">. Stack.Core:</text>
-  <text x="796" y="103" text-anchor="end" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">Kotlin, Python, TypeScript</text>
-  <line x1="133.4" y1="121" x2="608.6" y2="121" stroke="#30363d" stroke-dasharray="2 5"/>
-  <text x="24" y="125" text-anchor="start" fill="#b1bac4" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">. Stack.Data:</text>
-  <text x="796" y="125" text-anchor="end" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">Polars, DuckDB, PyArrow</text>
-  <line x1="149.0" y1="143" x2="561.8" y2="143" stroke="#30363d" stroke-dasharray="2 5"/>
-  <text x="24" y="147" text-anchor="start" fill="#b1bac4" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">. Stack.Mobile:</text>
-  <text x="796" y="147" text-anchor="end" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">Jetpack Compose, React Native</text>
-  <line x1="94.4" y1="165" x2="491.6" y2="165" stroke="#30363d" stroke-dasharray="2 5"/>
-  <text x="24" y="169" text-anchor="start" fill="#b1bac4" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">. Focus:</text>
-  <text x="796" y="169" text-anchor="end" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">Android Systems, Market Data, Local AI</text>
-  <line x1="145.2" y1="187" x2="796" y2="187" stroke="#30363d"/>
-  <text x="24" y="191" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">- GitHub Stats</text>
-  <line x1="94.4" y1="209" x2="772.4" y2="209" stroke="#30363d" stroke-dasharray="2 5"/>
-  <text x="24" y="213" text-anchor="start" fill="#b1bac4" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">. Repos:</text>
-  <text x="796" y="213" text-anchor="end" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">03</text>
-  <line x1="110.0" y1="231" x2="772.4" y2="231" stroke="#30363d" stroke-dasharray="2 5"/>
-  <text x="24" y="235" text-anchor="start" fill="#b1bac4" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">. Commits:</text>
-  <text x="796" y="235" text-anchor="end" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">10</text>
-  <line x1="156.8" y1="253" x2="577.4" y2="253" stroke="#30363d" stroke-dasharray="2 5"/>
-  <text x="24" y="257" text-anchor="start" fill="#b1bac4" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">. Lines of Code:</text>
-  <text x="796" y="257" text-anchor="end" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">41,493 ( 42,353++ / 860-- )</text>
+  <desc id="desc">Monochrome system profile with automatically refreshed repository and commit counts.</desc>
+  <rect x="1" y="1" width="818" height="216" rx="3" fill="#0d1117" stroke="#2b313a"/>
+  <line x1="71.0" y1="33" x2="639.8" y2="33" stroke="#30363d" stroke-dasharray="2 5"/>
+  <text x="24" y="37" text-anchor="start" fill="#b1bac4" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">. OS:</text>
+  <text x="796" y="37" text-anchor="end" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">Windows 11, Android</text>
+  <line x1="78.8" y1="55" x2="733.4" y2="55" stroke="#30363d" stroke-dasharray="2 5"/>
+  <text x="24" y="59" text-anchor="start" fill="#b1bac4" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">. IDE:</text>
+  <text x="796" y="59" text-anchor="end" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">VS Code</text>
+  <line x1="133.4" y1="77" x2="585.2" y2="77" stroke="#30363d" stroke-dasharray="2 5"/>
+  <text x="24" y="81" text-anchor="start" fill="#b1bac4" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">. Stack.Core:</text>
+  <text x="796" y="81" text-anchor="end" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">Kotlin, Python, TypeScript</text>
+  <line x1="133.4" y1="99" x2="608.6" y2="99" stroke="#30363d" stroke-dasharray="2 5"/>
+  <text x="24" y="103" text-anchor="start" fill="#b1bac4" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">. Stack.Data:</text>
+  <text x="796" y="103" text-anchor="end" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">Polars, DuckDB, PyArrow</text>
+  <line x1="149.0" y1="121" x2="561.8" y2="121" stroke="#30363d" stroke-dasharray="2 5"/>
+  <text x="24" y="125" text-anchor="start" fill="#b1bac4" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">. Stack.Mobile:</text>
+  <text x="796" y="125" text-anchor="end" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">Jetpack Compose, React Native</text>
+  <line x1="94.4" y1="143" x2="491.6" y2="143" stroke="#30363d" stroke-dasharray="2 5"/>
+  <text x="24" y="147" text-anchor="start" fill="#b1bac4" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">. Focus:</text>
+  <text x="796" y="147" text-anchor="end" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">Android Systems, Market Data, Local AI</text>
+  <line x1="94.4" y1="165" x2="772.4" y2="165" stroke="#30363d" stroke-dasharray="2 5"/>
+  <text x="24" y="169" text-anchor="start" fill="#b1bac4" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">. Repos:</text>
+  <text x="796" y="169" text-anchor="end" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">03</text>
+  <line x1="110.0" y1="187" x2="772.4" y2="187" stroke="#30363d" stroke-dasharray="2 5"/>
+  <text x="24" y="191" text-anchor="start" fill="#b1bac4" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">. Commits:</text>
+  <text x="796" y="191" text-anchor="end" fill="#e6edf3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">10</text>
 </svg>
