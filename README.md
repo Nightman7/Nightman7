@@ -2,7 +2,7 @@
   <img src="assets/banner.svg" width="100%" alt="NIGHTMAN7 core system banner">
 </p>
 
-[SYS] Independent software engineer focusing on Android systems, low-latency market data pipelines, and decentralized protocol layers.
+[SYS] Building apps, data tools, and small experiments. Mostly learning by shipping
 
 <p align="center">
   <img src="assets/telemetry.svg" width="100%" alt="Monochrome public repository telemetry">
